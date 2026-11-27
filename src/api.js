@@ -40,10 +40,9 @@ async function fetchWithRetry(url) {
   let lastError;
   for (let attempt = 0; attempt <= RETRIES; attempt++) {
     try {
-      const res = await fetch(url, {
-        headers: REQUEST_HEADERS,
-        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-      });
+     const res = await fetch(url, {
+  signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+});
       if (!res.ok) throw new ApiError(`HTTP ${res.status} for ${url}`, { status: res.status });
       return res;
     } catch (error) {
