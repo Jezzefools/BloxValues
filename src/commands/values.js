@@ -120,4 +120,4 @@ async function handleButton(interaction, ctx) {
   });
 }
 
-module.exports = { data, execute, handleButton, CATEGORIES };
+module.exports = { data, execute, handleButton, CATEGORIES, sortItems, buildPageEmbed, PAGE_SIZE };

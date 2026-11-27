@@ -6,6 +6,7 @@ const { Client, Collection, GatewayIntentBits, Events } = require('discord.js');
 const { config, validate } = require('./config');
 const { WatcherState } = require('./store');
 const { startStockWatcher } = require('./watcher');
+const { startValuesWatcher } = require('./valuesWatcher');
 
 try {
   validate(true);
@@ -44,6 +45,7 @@ client.once(Events.ClientReady, (c) => {
   });
   console.log(`[bot] invite: ${invite}`);
   startStockWatcher(c, ctx);
+  startValuesWatcher(c, ctx);
 });
 
 client.on(Events.InteractionCreate, async (interaction) => {

@@ -14,6 +14,7 @@ function intEnv(name, fallback) {
 const config = {
   token: process.env.DISCORD_TOKEN,
   clientId: process.env.CLIENT_ID,
+  valuesChannelId: process.env.VALUES_CHANNEL_ID || undefined,
   // Channel that always shows the live stock message (delete + resend on updates).
   stockChannelId: process.env.STOCK_CHANNEL_ID || '1549345099543093258',
   // Optional role pinged ONLY when a stock contains rare/good fruit.
