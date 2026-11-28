@@ -11,6 +11,7 @@ const {
 
 const PREFIX = 'TOON-VALUES • Live market • Page ';
 const COLOR = 0x713CFF;
+const LEGEND = '**Fruit = Trade Value | Demand**\n\n';
 const INTERVAL = 30 * 60 * 1000;
 
 function buildMarketEmbeds(items, type) {
@@ -30,14 +31,14 @@ function buildMarketEmbeds(items, type) {
     const value = compactValue(item.value[type]);
     const demand = demandLabel(item.demand?.[type]);
 
-    return `${emoji} **${item.name} = ${value} - ${demand}**`;
+    return `${emoji} **${item.name} = ${value} | ${demand}**`;
   });
 
   const descriptions = [];
   let current = '';
 
   for (const line of lines) {
-    if (current.length + line.length + 1 > 4096) {
+    if (LEGEND.length + current.length + line.length + 1 > 4096) {
       descriptions.push(current);
       current = '';
     }
@@ -56,7 +57,7 @@ function buildMarketEmbeds(items, type) {
           : 'Blox Fruits · Physical Values'
       )
       .setColor(COLOR)
-      .setDescription(description)
+      .setDescription(LEGEND + description)
       .setTimestamp()
   );
 }
